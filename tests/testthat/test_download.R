@@ -17,6 +17,16 @@ test_that("getIndex()", {
 })
 
 test_that("getProfiles()", {
+    # <issue610> Skip this test, even though I think they
+    # will pass with the new changes in R/download.R (see
+    # comments in that file that are flagged with <issue610>).
+    # Also, I think CRAN policy recommends against
+    # downloads in tests.  What we are really testing is how
+    # the code works, and that should not be machine dependent.
+    # Put another way, I think it is sufficient to
+    # pass local tests plus github tests.
+    skip_on_cran()
+    skip_if_offline()
     tempFile <- tempfile()
     dir.create(tempFile)
     s <- expect_message(subset(index, 1:3), "Kept 3 cycles")
