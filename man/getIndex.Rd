@@ -38,9 +38,9 @@ to TRUE.  (2) If \code{server} is a character vector (as is it is by default),
 it is taken to represent remote servers to be tried as sources
 for an index file.  The use of multiple servers is a way to avoid
 errors that can result if a server refuses a download request.
-As of March 2023, the three servers known to work are
+As of December 2026, the three servers known to work are
 \code{"https://data-argo.ifremer.fr"}, \code{"ftp://ftp.ifremer.fr/ifremer/argo"} and
-\code{"https://usgodae.org/pub/outgoing/argo"}.
+\code{"https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo"}.
 These may be referred
 to with nicknames \code{"ifremer-https"}, \code{"ifremer"}and  \code{"usgodae"}.
 Any URL that can be used in \code{\link[curl:curl_download]{curl::curl_download()}} is a valid value provided
@@ -127,9 +127,9 @@ The names of these items are determined automatically from
 }
 
 Some expertise is required in deciding on the value for the
-\code{file} argument to \code{\link[=getIndex]{getIndex()}}.  As of March 2023, the
+\code{file} argument to \code{\link[=getIndex]{getIndex()}}.  As of December 2026, the
 sites
-\verb{https://usgodae.org/pub/outgoing/argo}
+\verb{https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo}.
 and
 \verb{ftp://ftp.ifremer.fr/ifremer/argo}
 contain multiple index files, as listed in the left-hand column of the

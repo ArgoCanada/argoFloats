@@ -30,7 +30,7 @@ vignette: >
 -->
 ```
 ```{r, echo=FALSE}
-knitr::opts_chunk$set(collapse=TRUE, comment="#>")
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
 **Abstract.** The `argoFloats` package makes it easy identify, download,cache, and analyze oceanographic data collected by Argo profiling floats, while handling quality control. Our goal in making this package was to eliminate the gap between the freely available Argo data and the end user.
@@ -65,7 +65,7 @@ Since argoFloats is in an active phase of development, it is not yet available o
 
 ```{r, eval=FALSE}
 library(devtools)
-install_github("ArgoCanada/argoFloats", ref="develop")
+install_github("ArgoCanada/argoFloats", ref = "develop")
 ```
 `
 where, of course, the devtools package must be installed first, if it is not already present on the user's system.
@@ -107,7 +107,7 @@ The following subsections use built-in data.
 The specialized `plot()` command within the `argoFloats` package provides simple ways to plot aspects of `argoFloats-class` objects. To produce the built in plot and visualize the coordinates of a section of Argo floats off of the Bahamas, the following code is used:
 
 ```{r, fig.cap="Figure 2: Built in index demonstrating Argo profiling floats within 200 km of Bahamas."}
-plot(index, bathymetry=FALSE)          # also, try using bathymetry=TRUE
+plot(index, bathymetry = FALSE) # also, try using bathymetry=TRUE
 ```
 
 ## Extracting Data
@@ -140,7 +140,7 @@ It should be noted that the profile elements within `argoFloats` objects are sto
 
 Until this point, we have demonstrated how the user can become familiar with embedded indices. As previously described, however, actual work always starts with downloading a full index of float data. As shown by Figure 1, the `getIndex()` command is used to get an index of available Argo float profiles, either by downloading information from a data repository or by reusing an index (stored as an .rda file) that was prepared by a recent call to the function.
 
-The `getIndex()` command works by specifying the server, with first trying the Ifremer server \url{ftp://ftp.ifremer.fr/ifremer/argo} and then the USGODAE server \url{ftp://usgodae.org/pub/outgoing/argo} if that does not work. The next step is to specify the file name. The table below can be obtained using `?getIndex()`. As shown, the user has the ability to write the specific file name from the server, or to simply use the embedded nicknames within the package: `"core"`, `"bgc"` or `"bgcargo"`, or `"synthetic"`. The following table summarizes the contents of the various files indicated by the `filename` argument.
+The `getIndex()` command works by specifying the server, with first trying the Ifremer server \url{ftp://ftp.ifremer.fr/ifremer/argo} and then the USGODAE server \url{https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo} if that does not work. The next step is to specify the file name. The table below can be obtained using `?getIndex()`. As shown, the user has the ability to write the specific file name from the server, or to simply use the embedded nicknames within the package: `"core"`, `"bgc"` or `"bgcargo"`, or `"synthetic"`. The following table summarizes the contents of the various files indicated by the `filename` argument.
 
 | File Name                             | Nickname               | Contents                               |
 |---------------------------------------|------------------------|----------------------------------------|
@@ -176,14 +176,14 @@ To subset for specific groups of Argo profiling floats off the coast of Bahamas,
 
 ```{r, message=FALSE, fig.cap="Figure 3: 50 km radius and polygon subset of Argo profiling floats found off the coast of Bahamas", warning=FALSE}
 # Subsetting by circle
-aiCircle <- subset(ai, circle=list(longitude=-77.5, latitude=27.5, radius=50))
+aiCircle <- subset(ai, circle = list(longitude = -77.5, latitude = 27.5, radius = 50))
 # Subsetting by polygon
 lonPoly <- c(-76.5, -76.0, -75.5)
 latPoly <- c(25.5, 26.5, 25.5)
-aiPoly <- subset(ai, polygon=list(longitude=lonPoly, latitude=latPoly))
+aiPoly <- subset(ai, polygon = list(longitude = lonPoly, latitude = latPoly))
 # Plotting the subsets together
 CP <- merge(aiCircle, aiPoly)
-plot(CP, bathymetry=FALSE)             # also, try using bathymetry=TRUE
+plot(CP, bathymetry = FALSE) # also, try using bathymetry=TRUE
 ```
 
 **Exercise 1:** Use the subset by rectangle function to add a rectangle subset onto Figure 3 and subset all of the data to only include samples between 2012 and 2020.
@@ -195,23 +195,22 @@ As of March, 2021, a subset by `section` was developed to create a section of Ar
 ```{r fig.cap="Figure 4: Comparison of Argo vs. CTD section data in a westward transect from the Mediterranean outflow region across to North Atlantic. Top: Argo data including 49 samples from 2020-09-23 to 2020-10-25 made by the argoFloats package. Bottom: Line A03 section including 124 CTD samples from 1993-09-23 to 1993-10-25 made by oce package", eval=FALSE}
 library(oce)
 library(argoFloats)
-oldpar <- par(no.readonly=TRUE)
-par(mfrow=c(2,1))
-data(section, package="oce")
-#getIndex()
+oldpar <- par(no.readonly = TRUE)
+par(mfrow = c(2, 1))
+data(section, package = "oce")
+# getIndex()
 ai <- getIndex()
-#subset by section
-lonlim <- c(-70, -64,-10)
-latlim <-c(40,35,35)
-index1 <- subset(ai, section=list(longitude=lonlim, latitude=latlim, width=100))
-#subset by time
-from <- as.POSIXct("2020-09-23", tz="UTC")
-to <- as.POSIXct("2020-10-25", tz="UTC")
-index2 <- subset(index1, time=list(from=from, to=to))
-plot(index2, bathymetry=FALSE,  asp=1/cos(mean(range(unlist(index2[["latitude"]]), na.rm=TRUE))*pi/180),  mgp=getOption("oceMgp")
-)
-points(lonlim, latlim, pch=21, col="black", bg="red", type="o")
-plot(section, which="map", col="tan")
+# subset by section
+lonlim <- c(-70, -64, -10)
+latlim <- c(40, 35, 35)
+index1 <- subset(ai, section = list(longitude = lonlim, latitude = latlim, width = 100))
+# subset by time
+from <- as.POSIXct("2020-09-23", tz = "UTC")
+to <- as.POSIXct("2020-10-25", tz = "UTC")
+index2 <- subset(index1, time = list(from = from, to = to))
+plot(index2, bathymetry = FALSE, asp = 1 / cos(mean(range(unlist(index2[["latitude"]]), na.rm = TRUE)) * pi / 180), mgp = getOption("oceMgp"))
+points(lonlim, latlim, pch = 21, col = "black", bg = "red", type = "o")
+plot(section, which = "map", col = "tan")
 par(oldpar)
 ```
 
@@ -232,7 +231,7 @@ index1 <- subset(index, 1:2) # To subset for profiles
 profiles <- getProfiles(index1)
 argos <- readProfiles(profiles)
 argosClean <- applyQC(argos)
-plot(argosClean, which="profile", type="p")
+plot(argosClean, which = "profile", type = "p")
 ```
 
 ![Figure 5: Temperature profile created using argoFloats readProfiles function](readProfiles.png)
@@ -253,11 +252,11 @@ It is possible to instruct `getIndex()` to skip remote downloads, to instead
 use a local `.gz` or `.rda` file.  This is done by providing the file name as
 the first argument, and by setting `server=NULL`, e.g. using
 ```{r eval=FALSE}
-index <- getIndex("~/data/argo/ar_index_global_prof.txt.gz", server=NULL)
+index <- getIndex("~/data/argo/ar_index_global_prof.txt.gz", server = NULL)
 ```
 or
 ```{r eval=FALSE}
-index <- getIndex("~/data/argo/ar_index_global_prof.rda", server=NULL)
+index <- getIndex("~/data/argo/ar_index_global_prof.rda", server = NULL)
 ```
 after which the other processing steps, as outlined in the previous section,
 can be followed.
@@ -287,22 +286,22 @@ placing too much stress on the larger network.
 library(argoFloats)
 ai <- getIndex()
 # Subset by circle
-index1 <- subset(ai, circle=list(longitude=-77.5, latitude=27.5, radius=50))
+index1 <- subset(ai, circle = list(longitude = -77.5, latitude = 27.5, radius = 50))
 # Subset by polygon
 lonPoly <- c(-76.5, -76.0, -75.5)
 latPoly <- c(25.5, 26.5, 25.5)
-index2 <- subset(ai, polygon=list(longitude=lonPoly, latitude=latPoly))
+index2 <- subset(ai, polygon = list(longitude = lonPoly, latitude = latPoly))
 # Subset by rectangle
 lonRect <- c(-76.5, -76)
 latRect <- c(27, 28)
-index3 <- subset(ai, rectangle=list(longitude=lonRect, latitude=latRect))
+index3 <- subset(ai, rectangle = list(longitude = lonRect, latitude = latRect))
 # Merge the subsets together
 index4 <- merge(index1, index2)
 index5 <- merge(index3, index4) # Note right now can only merge 2 indices together
 # Subset for year 2012-2020
-index6 <- subset(index5, time=list(from="2012-01-01", to="2020-01-01"))
+index6 <- subset(index5, time = list(from = "2012-01-01", to = "2020-01-01"))
 # Plot data
-plot(index6, bathymetry=FALSE)             # also, try using bathymetry=TRUE
+plot(index6, bathymetry = FALSE) # also, try using bathymetry=TRUE
 ```
 
 **Exercise 2:** Use the information from Figure 4 to compare Argo and CTD section sampling efforts.
@@ -318,5 +317,5 @@ sub <- subset(ai, 1:2) # To subset for profiles
 profiles <- getProfiles(sub)
 argos <- readProfiles(profiles)
 argosClean <- applyQC(argos)
-plot(argosClean, which="TS")
+plot(argosClean, which = "TS")
 ```

@@ -16,14 +16,18 @@ The following worked.
 
 # Changes since previous CRAN submission
 
-This version, numbered 1.0.11, addresses two issues:
+This version, numbered 1.0.11, addresses three issues:
 
-1. Fix an error on CRAN Fedora machines, owing to failure to download a test
-   Argo file. The code was altered to respond better to download errors. In
-   addition, the test was removed from the CRAN portion of the test suite, to
-   reduce downloading pressures on CRAN test machines. (See
-   https://github.com/ArgoCanada/argoFloats/issues/610.)
+1. Fix CRAN error on Fedora machines, owing to failure to download a test file.
+   (See https://github.com/ArgoCanada/argoFloats/issues/610.)
 
-2. Improve mapApp() regarding a flashing problem. Also, improve the hover
-   message.
+2. Improve mapApp() regarding a flashing problem that seems to have developed
+   with a change to the R-shiny system. Also, improve the hover message. (See
+   https://github.com/ArgoCanada/argoFloats/issues/607.)
+
+3. Change the URL for the American Argo server from https://usgodae.org to
+   https://nrlgodae1.nrlmry.navy.mil.  Thanks, Chris Gordon, for informing us
+   of this change! (See https://github.com/ArgoCanada/argoFloats/issues/606.)
+
+
 

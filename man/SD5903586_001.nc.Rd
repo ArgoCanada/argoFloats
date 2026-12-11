@@ -8,10 +8,17 @@
 \description{
 This is the NetCDF file for cycle 1 of Argo float 5903586, downloaded from
 \code{ftp://usgodae.org/pub/outgoing/argo/dac/aoml/5903586/profiles/SD5903586_001.nc}
-on 2020 June 24 (this URL appears to be unreliable).
-As its filename indicates, it holds "synthetic" data
+on 2020-06-24. As its filename indicates, it holds "synthetic" data
 in "delayed" mode. The oxygen values are adjusted by 16\%, as
 is shown here, and in the documentation for \code{\link[=useAdjusted]{useAdjusted()}}.
+}
+\details{
+Note: As of 2026-12-11, the above-stated URL did not function. There are
+two reasons for that.  First, the server was moved in early 2026.
+And, second, the file has been updated and renamed. The new file is at
+\code{https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo/dac/aoml/5903586/profiles/D5903586_001.nc},
+but little purpose is served by updating the file here, so the original is
+retained.
 }
 \examples{
 library(argoFloats)
