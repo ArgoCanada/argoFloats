@@ -30,9 +30,10 @@
 #'
 #' @author Dan Kelley
 downloadWithRetries <- function(
-    url, destdir, destfile, quiet = FALSE,
-    age = argoDefaultProfileAge(), retries = 3, async = FALSE,
-    debug = 0) {
+  url, destdir, destfile, quiet = FALSE,
+  age = argoDefaultProfileAge(), retries = 3, async = FALSE,
+  debug = 0
+) {
     retries <- max(1, as.integer(retries))
     if (length(destfile) != length(url)) {
         stop("length(url)=", length(destfile), " must equal length(destfile)=", length(destfile))
@@ -76,17 +77,23 @@ downloadWithRetries <- function(
     }
 
     if (!all(success)) {
+        # <issue 610> The behaviour was changed from returning
+        # the string "NA" to reporting an error. This should
+        # address https://github.com/ArgoCanada/argoFloats/issues/610
+        # and it makes more sense anyway, as normally R functions
+        # like read.csv() call error() instead of returning
+        # some sort of flag value.  I suspect the old behaviour
+        # made sense with some code that has since been modified.
+        # (See also tests/testthat/test_download.R changes.)
         urlFailed <- paste0("'", url[!success], "'", collapse = "\n")
-
-        message(
-            "Failed downloads:\n",
+        stop(
+            "Failed download from\n    ",
             urlFailed,
-            "\n  after ", retries + 1,
+            "\nafter ", retries + 1,
             " attempts.\n  Try running getIndex(age=0) to refresh the index, in case a file name changed."
         )
-        destination[!success] <- NA_character_
+        # <issue610> destination[!success] <- NA_character_
     }
-
     destination
 }
 
