@@ -4,6 +4,8 @@
 
 * Fix CRAN error on Fedora machines, owing to failure to download a test file.
   (See https://github.com/ArgoCanada/argoFloats/issues/610.)
+* Improve mapApp() regarding a flashing problem. Also, improve the hover
+  message.
 
 # argoFloats 1.0.10
 
