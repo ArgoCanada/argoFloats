@@ -109,7 +109,7 @@ indexAll <- getIndex()
 index <- subset(indexAll,
     circle = list(longitude = -77.06, latitude = 26.54, radius = 30)
 )
-#> Kept 41 cycles (0.0012%)
+#> Kept 41 cycles (0.00119%)
 # 3. Get NetCDF files for these profiles, saving to ~/data/argo by default.
 profiles <- getProfiles(index)
 # 4. Read the NetCDF files.
