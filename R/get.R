@@ -282,9 +282,9 @@ getProfileFromUrl <- function(url = NULL, destdir = argoDefaultDestdir(),
 #'    `"core"`,`"bgcargo"`, `"synthetic"` files.
 #'
 #' Some expertise is required in deciding on the value for the
-#' `file` argument to [getIndex()].  As of March 2023, the
+#' `file` argument to [getIndex()].  As of December 2026, the
 #' sites
-#' `https://usgodae.org/pub/outgoing/argo`
+#' `https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo`.
 #' and
 #' `ftp://ftp.ifremer.fr/ifremer/argo`
 #' contain multiple index files, as listed in the left-hand column of the
@@ -353,9 +353,9 @@ getProfileFromUrl <- function(url = NULL, destdir = argoDefaultDestdir(),
 #' it is taken to represent remote servers to be tried as sources
 #' for an index file.  The use of multiple servers is a way to avoid
 #' errors that can result if a server refuses a download request.
-#' As of March 2023, the three servers known to work are
+#' As of December 2026, the three servers known to work are
 #' `"https://data-argo.ifremer.fr"`, `"ftp://ftp.ifremer.fr/ifremer/argo"` and
-#' `"https://usgodae.org/pub/outgoing/argo"`.
+#' `"https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo"`.
 #' These may be referred
 #' to with nicknames `"ifremer-https"`, `"ifremer"`and  `"usgodae"`.
 #' Any URL that can be used in [curl::curl_download()] is a valid value provided
@@ -424,13 +424,14 @@ getProfileFromUrl <- function(url = NULL, destdir = argoDefaultDestdir(),
 ## @importFrom oce processingLogAppend
 #' @export
 getIndex <- function(
-    filename = "core",
-    server = argoDefaultServer(),
-    destdir = argoDefaultDestdir(),
-    age = argoDefaultIndexAge(),
-    quiet = FALSE,
-    keep = FALSE,
-    debug = 0L) {
+  filename = "core",
+  server = argoDefaultServer(),
+  destdir = argoDefaultDestdir(),
+  age = argoDefaultIndexAge(),
+  quiet = FALSE,
+  keep = FALSE,
+  debug = 0L
+) {
     showTime <- debug > 1
     argoFloatsDebug(debug, "getIndex(filename=\"", filename,
         "\", server=",
@@ -474,7 +475,8 @@ getIndex <- function(
     serverNicknames <- c(
         "ifremer-https" = "https://data-argo.ifremer.fr",
         "ifremer" = "ftp://ftp.ifremer.fr/ifremer/argo",
-        "usgodae" = "https://usgodae.org/pub/outgoing/argo"
+        # <issue606> the next used to be https://usgodae.org/pub/outgoing/argo
+        "usgodae" = "https://nrlgodae1.nrlmry.navy.mil/pub/outgoing/argo"
     )
     serverIsNickname <- server %in% names(serverNicknames)
     server[serverIsNickname] <- serverNicknames[server[serverIsNickname]]

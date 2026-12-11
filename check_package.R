@@ -1,5 +1,3 @@
-rhub <- FALSE # rhub is VERY slow, and seems never to reveal problem not revealed otherwise
-
 # install.packages("codemetar")
 requireNamespace(c("codemetar", "devtools", "urlchecker", "rhub", "revdepcheck"))
 # codemeta changes a timestamp, so requiring a commit after every call. That is
@@ -16,16 +14,7 @@ urlchecker::url_check()
 devtools::check_win_release()
 devtools::check_win_devel()
 devtools::check_win_oldrelease()
-if (rhub) {
-    # rhub was broken in 2022 June/July but seen to work again on Aug 16
-    #.rhub::check_for_cran(email = "Dan.Kelley@Dal.Ca", show_status = FALSE)
-    #.rhub::check(platform = "debian-clang-devel", show_status = FALSE)
-    #> rhub::platforms()
-    # debian-clang-devel:
-    #    Debian Linux, R-devel, clang, ISO-8859-15 locale
-    #> rhub::check_rhub()
-    # remotes::install_github("r-lib/revdepcheck")
-}
+rhub::rc_submit()
 revdepcheck::revdep_reset()
 revdepcheck::revdep_check(num_workers = 4)
 pkgdown::build_site()
