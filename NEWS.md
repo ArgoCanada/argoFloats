@@ -1,6 +1,12 @@
 # argoFloats
 
+# argoFloats 1.0.12
+
+* In development; no changes yet.
+
 # argoFloats 1.0.11
+
+* On CRAN as of 2026-12-13
 
 * Fix CRAN error on Fedora machines, owing to failure to download a test file.
   (See https://github.com/ArgoCanada/argoFloats/issues/610.)
